@@ -1,0 +1,4 @@
+Put your project preview images in this folder. Suggested names:
+- digital-experience.webp
+- visual-identity.webp
+- web-platform.webp
