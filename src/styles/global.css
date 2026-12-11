@@ -676,9 +676,9 @@ section[id] { scroll-margin-top: 0; }
       #1b302b 0%,
       rgba(27, 48, 43, .76) 7%,
       rgba(27, 48, 43, .18) 22%,
-      rgba(27, 48, 43, .10) 78%,
-      rgba(27, 48, 43, .72) 93%,
-      #1b302b 100%
+      rgba(73, 107, 91, .08) 78%,
+      rgba(73, 107, 91, .72) 93%,
+      #496b5b 100%
     ),
     url('/images/forest/section-two-bg.png');
   background-size: 100% 100%, cover;
@@ -755,12 +755,15 @@ section[id] { scroll-margin-top: 0; }
         #1b302b 0%,
         rgba(27, 48, 43, .70) 9%,
         rgba(27, 48, 43, .14) 24%,
-        rgba(27, 48, 43, .14) 76%,
-        rgba(27, 48, 43, .72) 92%,
-        #1b302b 100%
+        rgba(73, 107, 91, .10) 76%,
+        rgba(73, 107, 91, .72) 92%,
+        #496b5b 100%
       ),
       url('/images/forest/section-two-bg.png');
     background-size: 100% 100%, auto 100%;
     background-position: center, center;
   }
 }
+
+/* The old decorative top strip is unnecessary now that the section edges fade through the background itself. */
+.projects::before { content: none; }
