@@ -877,3 +877,18 @@ section[id] { scroll-margin-top: 0; }
       rgba(25, 49, 42, .58) 100%);
   }
 }
+
+
+/* User-provided second-section background */
+.projects::before {
+  background-image: url('/images/forest/section-two-bg.png');
+  background-position: center center;
+  background-size: cover;
+  filter: blur(1px) brightness(.98) saturate(.94);
+  transform: scale(1.025);
+}
+@media (max-width: 600px) {
+  .projects::before {
+    filter: blur(1px) brightness(.98) saturate(.94);
+  }
+}
