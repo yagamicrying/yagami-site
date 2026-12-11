@@ -735,3 +735,11 @@ section[id] { scroll-margin-top: 0; }
   .method-modal > p { font-size: 12px; } .method-gif-slot { min-height: 170px; margin-top: 22px; padding: 15px; }
   .method-modal-foot { font-size: 7px; }
 }
+
+
+/* Keep the hero-to-work handoff visually continuous behind the new media block. */
+.hero:after {
+  background:
+    linear-gradient(180deg, transparent 62%, rgba(91,125,116,.22) 82%, #5b7d74 100%),
+    radial-gradient(ellipse at 50% 100%, rgba(235,246,238,.08), transparent 44%);
+}
