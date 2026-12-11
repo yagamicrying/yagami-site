@@ -547,3 +547,92 @@ section[id] { scroll-margin-top: 0; }
   .hero-glow, .orb, .cloud-bg, .cloud { animation: none !important; }
   .project-card:after { transition: none; }
 }
+
+
+/* --- Soft glass atmosphere and stronger typography --- */
+.hero {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(211, 231, 220, .36), transparent 38%),
+    radial-gradient(ellipse at 84% 14%, rgba(137, 177, 164, .42), transparent 38%),
+    linear-gradient(180deg, #6d9189 0%, #668b82 55%, #5f837a 82%, #5b7d74 100%);
+}
+.projects {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(182, 211, 194, .16), transparent 46%),
+    linear-gradient(180deg, #5b7d74 0%, #52776b 20%, #3b6254 62%, #1b302b 100%);
+}
+.method {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(103, 151, 127, .22), transparent 62%),
+    linear-gradient(180deg, #1b302b 0%, #1a3029 100%);
+}
+.contact {
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(110, 155, 130, .2), transparent 48%),
+    linear-gradient(180deg, #1a3029 0%, #1b302b 58%, #20382f 100%);
+}
+.hero h1 {
+  font-size: clamp(64px, 7.4vw, 112px);
+  font-weight: 650;
+  line-height: .94;
+  letter-spacing: -.085em;
+  max-width: 1280px;
+}
+.logo { font-size: 21px; }
+.nav nav button { font-size: 15px; font-weight: 550; }
+.nav nav .nav-language { font-size: 13px; font-weight: 650; }
+.hero .kicker { font-size: 11px; }
+.hero-meta > p { font-size: 17px; }
+.hero-meta small { font-size: 10px; }
+.hero-meta strong { font-size: 14px; }
+
+/* Slow, diffuse highlights moving across an invisible glass surface. */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -35%;
+  pointer-events: none;
+  opacity: .48;
+  background:
+    radial-gradient(ellipse 18% 9% at 18% 30%, rgba(255,255,255,.30), transparent 72%),
+    radial-gradient(ellipse 13% 7% at 72% 24%, rgba(255,255,255,.25), transparent 74%),
+    radial-gradient(ellipse 20% 8% at 54% 76%, rgba(244,255,250,.20), transparent 76%),
+    linear-gradient(112deg, transparent 34%, rgba(255,255,255,.09) 46%, transparent 57%);
+  filter: blur(28px);
+  transform: translate3d(-3%, -2%, 0) rotate(-8deg);
+  animation: glass-air-flow 22s ease-in-out infinite alternate;
+}
+.hero-glow {
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 15% 8% at 25% 35%, rgba(255,255,255,.22), transparent 75%),
+    radial-gradient(ellipse 12% 7% at 78% 58%, rgba(255,255,255,.18), transparent 78%),
+    radial-gradient(ellipse at 50% 0%, rgba(231,244,233,.18), transparent 42%);
+  animation: glass-glint 12s ease-in-out infinite alternate;
+}
+.hero-content, .hero-foot, .nav { z-index: 3; }
+@keyframes glass-air-flow {
+  0% { transform: translate3d(-4%, -2%, 0) rotate(-8deg) scale(1); opacity: .30; }
+  45% { opacity: .58; }
+  100% { transform: translate3d(4%, 3%, 0) rotate(-3deg) scale(1.08); opacity: .42; }
+}
+@keyframes glass-glint {
+  0% { opacity: .48; }
+  50% { opacity: .9; }
+  100% { opacity: .58; }
+}
+@media (max-width: 900px) {
+  .hero h1 { font-size: clamp(58px, 8.5vw, 82px); }
+  .nav nav button { font-size: 14px; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: clamp(43px, 11.6vw, 62px); line-height: .98; }
+  .logo { font-size: 19px; }
+  .hero .kicker { font-size: 9px; }
+  .hero-meta > p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero-glow { animation: none !important; }
+}
