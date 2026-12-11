@@ -636,3 +636,29 @@ section[id] { scroll-margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .hero::before, .hero-glow { animation: none !important; }
 }
+
+
+/* --- Misty Moonlit Pine Valley: forest hero artwork --- */
+.hero {
+  background-image:
+    linear-gradient(90deg, rgba(8, 22, 18, .66) 0%, rgba(10, 28, 22, .40) 46%, rgba(9, 24, 19, .18) 100%),
+    linear-gradient(180deg, rgba(8, 22, 18, .22) 0%, transparent 34%, rgba(9, 25, 20, .12) 62%, rgba(15, 35, 27, .78) 100%),
+    url('/images/forest/Misty-Moonlit-Pine-Valley.png');
+  background-size: cover;
+  background-position: center 54%;
+  background-repeat: no-repeat;
+  background-color: #1b302b;
+}
+.hero:after {
+  background: linear-gradient(180deg, rgba(9, 24, 19, .08) 0%, transparent 48%, rgba(17, 39, 30, .58) 100%);
+}
+.hero::before { opacity: .22; }
+.hero-glow { opacity: .48; }
+.orb { opacity: .12; }
+.projects {
+  background:
+    linear-gradient(180deg, #20382e 0%, #385a49 24%, #315343 54%, #1b302b 100%);
+}
+@media (max-width: 600px) {
+  .hero { background-position: 54% center; }
+}
