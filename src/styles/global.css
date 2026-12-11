@@ -13,7 +13,6 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 104px;
-  scroll-snap-type: y proximity;
 }
 body { font-family: 'Inter', sans-serif; }
 button, a { font-family: inherit; }
@@ -393,7 +392,7 @@ section[id] { scroll-margin-top: 0; }
   .footer-logo { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; scroll-snap-type: none; }
+  html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .project-card.reveal, .step.reveal { transition-delay: 0s; }
 }
