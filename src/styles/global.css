@@ -664,163 +664,29 @@ section[id] { scroll-margin-top: 0; }
 }
 
 
-/* --- Section color transition: forest -> diffused glass -> green sky ---
-   Hero and contact/footer are intentionally left untouched. */
+
+/* --- Soft section hand-off: image stays inside the section, edges dissolve --- */
 .projects {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  background: #294438;
-}
-.projects::before {
-  content: '';
-  position: absolute;
-  z-index: -2;
-  inset: -34px;
-  pointer-events: none;
-  background: url('/images/forest/Misty-Moonlit-Pine-Valley.png') center 58% / cover no-repeat;
-  filter: blur(30px) brightness(.56) saturate(.72);
-  transform: scale(1.045);
-}
-.projects::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg,
-      rgba(12, 27, 21, .76) 0%,
-      rgba(19, 39, 30, .68) 34%,
-      rgba(35, 63, 49, .56) 68%,
-      rgba(76, 112, 99, .42) 100%);
-}
-.projects > * {
-  position: relative;
-  z-index: 1;
-}
-.project-card,
-.project-card.card0,
-.project-card.card1,
-.project-card.card2 {
-  background: rgba(25, 48, 39, .70);
-  border: 1px solid rgba(218, 234, 221, .10);
-  box-shadow: inset 0 1px 0 rgba(238, 248, 239, .055), 0 16px 38px rgba(5, 17, 12, .12);
-  backdrop-filter: blur(20px) saturate(.82);
-  -webkit-backdrop-filter: blur(20px) saturate(.82);
-}
-.project-card:hover {
-  background: rgba(39, 67, 54, .78);
-  border-color: rgba(218, 234, 221, .17);
-}
-.project-card .preview,
-.project-card.card1 .preview {
-  background: rgba(12, 31, 25, .48);
-  border: 1px solid rgba(218, 234, 221, .08);
-}
-.project-card .num,
-.project-card .project-copy em {
-  color: #b7cdbb;
-}
-.project-card .project-copy small,
-.projects .section-head > p:last-child,
-.projects .footnote {
-  color: rgba(221, 232, 220, .70);
+  background-color: #1b302b;
+  background-image:
+    linear-gradient(
+      180deg,
+      #1b302b 0%,
+      rgba(27, 48, 43, .76) 7%,
+      rgba(27, 48, 43, .18) 22%,
+      rgba(27, 48, 43, .10) 78%,
+      rgba(27, 48, 43, .72) 93%,
+      #1b302b 100%
+    ),
+    url('/images/forest/section-two-bg.png');
+  background-size: 100% 100%, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
 }
 
-/* The existing cloud layers become the brighter third visual stage. */
-.method {
-  background:
-    linear-gradient(180deg, #47695b 0%, #52796c 48%, #5b8278 100%);
-}
-.method:after {
-  background: linear-gradient(180deg,
-    rgba(25, 47, 37, .48) 0%,
-    rgba(38, 65, 51, .34) 42%,
-    rgba(61, 91, 77, .22) 100%);
-}
-.cloud-tint {
-  background: linear-gradient(180deg,
-    rgba(35, 60, 47, .12) 0%,
-    rgba(54, 83, 68, .10) 54%,
-    rgba(75, 111, 99, .16) 100%);
-}
-.step {
-  background: rgba(24, 48, 39, .62);
-  border-color: rgba(226, 239, 226, .13);
-  box-shadow: inset 0 1px 0 rgba(244, 250, 241, .055), 0 14px 34px rgba(8, 24, 17, .10);
-  backdrop-filter: blur(20px) saturate(.84);
-  -webkit-backdrop-filter: blur(20px) saturate(.84);
-}
-.step:hover,
-.step.active {
-  background: rgba(38, 68, 54, .76);
-  border-color: rgba(226, 239, 226, .22);
-}
-.step-detail {
-  background: rgba(20, 43, 34, .58);
-  border-color: rgba(226, 239, 226, .16);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-@media (max-width: 600px) {
-  .projects::before { filter: blur(24px) brightness(.58) saturate(.72); }
-  .projects::after {
-    background: linear-gradient(180deg,
-      rgba(12, 27, 21, .78) 0%,
-      rgba(22, 43, 33, .68) 55%,
-      rgba(70, 105, 91, .44) 100%);
-  }
-  .method:after {
-    background: linear-gradient(180deg,
-      rgba(25, 47, 37, .48),
-      rgba(45, 73, 58, .30) 55%,
-      rgba(68, 101, 86, .22));
-  }
-}
-
-
-/* --- Unified atmosphere polish: keep the forest, soften the hand-off --- */
-.projects {
-  isolation: isolate;
-  background: #496b5b;
-}
-.projects::before {
-  z-index: 0;
-  inset: -42px;
-  background-position: center 58%;
-  filter: blur(38px) brightness(.52) saturate(.68);
-  transform: scale(1.08);
-}
-.projects::after {
-  z-index: 0;
-  background:
-    linear-gradient(180deg,
-      rgba(10, 25, 19, .78) 0%,
-      rgba(17, 34, 26, .76) 25%,
-      rgba(31, 54, 41, .70) 56%,
-      rgba(73, 107, 91, .96) 100%);
-}
-.projects > * { z-index: 1; }
-
-/* Shared color at the boundary makes the blurred forest dissolve into the sky. */
-.method {
-  background: #496b5b;
-}
-.method:after {
-  background: linear-gradient(180deg,
-    rgba(73, 107, 91, .34) 0%,
-    rgba(48, 79, 63, .30) 38%,
-    rgba(25, 49, 42, .56) 100%);
-}
-.cloud-tint {
-  background: linear-gradient(180deg,
-    rgba(73, 107, 91, .16) 0%,
-    rgba(48, 79, 63, .10) 46%,
-    rgba(25, 49, 42, .22) 100%);
-}
-
-/* Dark, translucent glass cards — layout and typography remain unchanged. */
+/* Keep the established dark glass treatment on the existing cards. */
 .project-card,
 .project-card.card0,
 .project-card.card1,
@@ -841,6 +707,27 @@ section[id] { scroll-margin-top: 0; }
   background: rgba(12, 29, 23, .62);
   border-color: rgba(222, 237, 222, .10);
 }
+.project-card .num,
+.project-card .project-copy em { color: #b7cdbb; }
+.project-card .project-copy small,
+.projects .section-head > p:last-child,
+.projects .footnote { color: rgba(221, 232, 220, .70); }
+
+.method {
+  background: linear-gradient(180deg, #496b5b 0%, #52796c 48%, #5b8278 100%);
+}
+.method:after {
+  background: linear-gradient(180deg,
+    rgba(73, 107, 91, .34) 0%,
+    rgba(48, 79, 63, .30) 38%,
+    rgba(25, 49, 42, .56) 100%);
+}
+.cloud-tint {
+  background: linear-gradient(180deg,
+    rgba(73, 107, 91, .16) 0%,
+    rgba(48, 79, 63, .10) 46%,
+    rgba(25, 49, 42, .22) 100%);
+}
 .step {
   background: rgba(26, 51, 40, .64);
   border-color: rgba(231, 242, 228, .14);
@@ -859,36 +746,21 @@ section[id] { scroll-margin-top: 0; }
   background: rgba(19, 42, 32, .68);
   border-color: rgba(231, 242, 228, .16);
 }
-@media (max-width: 600px) {
-  .projects::before {
-    inset: -28px;
-    filter: blur(30px) brightness(.54) saturate(.68);
-  }
-  .projects::after {
-    background: linear-gradient(180deg,
-      rgba(10, 25, 19, .80) 0%,
-      rgba(20, 39, 29, .76) 48%,
-      rgba(73, 107, 91, .96) 100%);
-  }
-  .method:after {
-    background: linear-gradient(180deg,
-      rgba(73, 107, 91, .38) 0%,
-      rgba(43, 72, 57, .32) 50%,
-      rgba(25, 49, 42, .58) 100%);
-  }
-}
 
-
-/* User-provided second-section background */
-.projects::before {
-  background-image: url('/images/forest/section-two-bg.png');
-  background-position: center center;
-  background-size: cover;
-  filter: blur(1px) brightness(.98) saturate(.94);
-  transform: scale(1.025);
-}
 @media (max-width: 600px) {
-  .projects::before {
-    filter: blur(1px) brightness(.98) saturate(.94);
+  .projects {
+    background-image:
+      linear-gradient(
+        180deg,
+        #1b302b 0%,
+        rgba(27, 48, 43, .70) 9%,
+        rgba(27, 48, 43, .14) 24%,
+        rgba(27, 48, 43, .14) 76%,
+        rgba(27, 48, 43, .72) 92%,
+        #1b302b 100%
+      ),
+      url('/images/forest/section-two-bg.png');
+    background-size: 100% 100%, auto 100%;
+    background-position: center, center;
   }
 }
