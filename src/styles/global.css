@@ -662,3 +662,119 @@ section[id] { scroll-margin-top: 0; }
 @media (max-width: 600px) {
   .hero { background-position: 54% center; }
 }
+
+
+/* --- Section color transition: forest -> diffused glass -> green sky ---
+   Hero and contact/footer are intentionally left untouched. */
+.projects {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #294438;
+}
+.projects::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: -34px;
+  pointer-events: none;
+  background: url('/images/forest/Misty-Moonlit-Pine-Valley.png') center 58% / cover no-repeat;
+  filter: blur(30px) brightness(.56) saturate(.72);
+  transform: scale(1.045);
+}
+.projects::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      rgba(12, 27, 21, .76) 0%,
+      rgba(19, 39, 30, .68) 34%,
+      rgba(35, 63, 49, .56) 68%,
+      rgba(76, 112, 99, .42) 100%);
+}
+.projects > * {
+  position: relative;
+  z-index: 1;
+}
+.project-card,
+.project-card.card0,
+.project-card.card1,
+.project-card.card2 {
+  background: rgba(25, 48, 39, .70);
+  border: 1px solid rgba(218, 234, 221, .10);
+  box-shadow: inset 0 1px 0 rgba(238, 248, 239, .055), 0 16px 38px rgba(5, 17, 12, .12);
+  backdrop-filter: blur(20px) saturate(.82);
+  -webkit-backdrop-filter: blur(20px) saturate(.82);
+}
+.project-card:hover {
+  background: rgba(39, 67, 54, .78);
+  border-color: rgba(218, 234, 221, .17);
+}
+.project-card .preview,
+.project-card.card1 .preview {
+  background: rgba(12, 31, 25, .48);
+  border: 1px solid rgba(218, 234, 221, .08);
+}
+.project-card .num,
+.project-card .project-copy em {
+  color: #b7cdbb;
+}
+.project-card .project-copy small,
+.projects .section-head > p:last-child,
+.projects .footnote {
+  color: rgba(221, 232, 220, .70);
+}
+
+/* The existing cloud layers become the brighter third visual stage. */
+.method {
+  background:
+    linear-gradient(180deg, #47695b 0%, #52796c 48%, #5b8278 100%);
+}
+.method:after {
+  background: linear-gradient(180deg,
+    rgba(25, 47, 37, .48) 0%,
+    rgba(38, 65, 51, .34) 42%,
+    rgba(61, 91, 77, .22) 100%);
+}
+.cloud-tint {
+  background: linear-gradient(180deg,
+    rgba(35, 60, 47, .12) 0%,
+    rgba(54, 83, 68, .10) 54%,
+    rgba(75, 111, 99, .16) 100%);
+}
+.step {
+  background: rgba(24, 48, 39, .62);
+  border-color: rgba(226, 239, 226, .13);
+  box-shadow: inset 0 1px 0 rgba(244, 250, 241, .055), 0 14px 34px rgba(8, 24, 17, .10);
+  backdrop-filter: blur(20px) saturate(.84);
+  -webkit-backdrop-filter: blur(20px) saturate(.84);
+}
+.step:hover,
+.step.active {
+  background: rgba(38, 68, 54, .76);
+  border-color: rgba(226, 239, 226, .22);
+}
+.step-detail {
+  background: rgba(20, 43, 34, .58);
+  border-color: rgba(226, 239, 226, .16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+@media (max-width: 600px) {
+  .projects::before { filter: blur(24px) brightness(.58) saturate(.72); }
+  .projects::after {
+    background: linear-gradient(180deg,
+      rgba(12, 27, 21, .78) 0%,
+      rgba(22, 43, 33, .68) 55%,
+      rgba(70, 105, 91, .44) 100%);
+  }
+  .method:after {
+    background: linear-gradient(180deg,
+      rgba(25, 47, 37, .48),
+      rgba(45, 73, 58, .30) 55%,
+      rgba(68, 101, 86, .22));
+  }
+}
