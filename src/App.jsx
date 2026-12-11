@@ -23,7 +23,7 @@ const data = {
 
 data.de = {
   ...data.en,
-  nav:'Kontakt',navWork:'Arbeiten',navMethod:'Methode',kicker:'UNABHÄNGIGES DESIGN & ENTWICKLUNG',hero:'ICH VERWANDELE POTENZIAL\\nIN FUNKTIONIERENDE LÖSUNGEN.',sub:'Vielleicht habe ich spät angefangen. Das ändert nichts.',based:'STANDORT',location:'Weltweit verfügbar',
+  nav:'Kontakt',navWork:'Arbeiten',navMethod:'Methode',kicker:'UNABHÄNGIGES DESIGN & ENTWICKLUNG',hero:'ICH VERWANDELE POTENZIAL\nIN FUNKTIONIERENDE LÖSUNGEN.',sub:'Vielleicht habe ich spät angefangen. Das ändert nichts.',based:'STANDORT',location:'Weltweit verfügbar',
   workLabel:'AUSGEWÄHLTE ARBEITEN     /     01—03',workTitle:'Ausgewählte Projekte.',workSub:'Ein genauerer Blick auf die Ideen, das Design und die Entwicklung hinter jedem Ergebnis.',workFoot:'DREI AUSGEWÄHLTE RICHTUNGEN   —   WEITERE PROJEKTE IN ARBEIT',
   methodLabel:'METHODE     /     02',methodTitle:'Von der ersten Frage bis zum Release.',methodSub:'Ein durchdachter Prozess hält die Arbeit fokussiert, nützlich und bereit zu wachsen.',methodFoot:'Jede Phase hat einen klaren Zweck – und jede Entscheidung einen Grund.',
   contactLabel:'NÄCHSTER SCHRITT     /     03',contactTitle:'Hast du etwas im Sinn?',contactSub:'Lass uns über das Problem, die Ambition und das sprechen, was wir gemeinsam entwickeln können.',cta:'GESPRÄCH BEGINNEN',available:'OFFEN FÜR AUSGEWÄHLTE PROJEKTE',email:'E-MAIL  /  TELEGRAM',footer:'Kontakt',top:'NACH OBEN ↑',view:'PROJEKT ANSEHEN',
