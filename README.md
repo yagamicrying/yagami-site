@@ -1,37 +1,81 @@
-# YAGAMI — portfolio starter
+# YAGAMI — сайт-портфолио
 
-Responsive React + Vite implementation of the current YAGAMI Figma concept.
+Это исходный код личного сайта YAGAMI. Сайт сделан на **React + Vite**.
 
-## Run locally
+## Как запустить сайт на компьютере
+
+1. Установи Node.js, если он ещё не установлен.
+2. Открой терминал в папке проекта.
+3. Выполни команды:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Production build:
+4. Открой адрес, который появится в терминале (обычно http://localhost:5173).
+
+Чтобы собрать готовую версию сайта:
 
 ```bash
 npm run build
-npm run preview
 ```
 
-## Structure
+## Карта проекта — что где лежит
 
-- `src/App.jsx` — page sections, interactions, translations and cloud parallax.
-- `src/styles.css` — visual system, responsive layout, motion and themes.
-- `public/images/clouds/` — five matching-canvas cloud layers used in Method and Contact.
-- `public/images/projects/` — add your project preview images here.
+```text
+yagami-site/
+├── public/                 # Файлы, которые сайт использует напрямую
+│   └── images/
+│       ├── clouds/         # PNG-слои облаков для фона
+│       └── projects/       # Картинки будущих проектов
+├── src/                    # Основной исходный код сайта
+│   ├── App.jsx             # Главный компонент: секции, тексты и интерактивность
+│   ├── main.jsx            # Точка входа: запускает React и подключает стили
+│   ├── styles/             # CSS-файлы
+│   │   └── global.css      # Общие стили, цвета, адаптивность и анимации
+│   ├── components/         # Сюда будем выносить отдельные части интерфейса
+│   └── assets/             # Сюда можно класть ресурсы, импортируемые из кода
+├── docs/                   # Пояснения и заметки по проекту
+├── index.html              # HTML-страница, в которую загружается React
+├── package.json            # Команды проекта и список зависимостей
+├── package-lock.json       # Зафиксированные версии установленных пакетов
+└── .gitignore              # Файлы, которые Git не должен отправлять в репозиторий
+```
 
-## Add project images
+## Если совсем просто
 
-Put your files in `public/images/projects/` (suggested: `digital-experience.webp`, `visual-identity.webp`, `web-platform.webp`). The project cards currently use abstract preview panels until real images are supplied. Replace the preview markup in `src/App.jsx` when ready.
+- **App.jsx** — содержание и логика страницы. Здесь находятся блоки сайта, переключатели и взаимодействия.
+- **main.jsx** — запускает приложение. Обычно его почти не нужно менять.
+- **styles/global.css** — внешний вид: размеры, цвета, отступы, шрифты, мобильная версия.
+- **public/images/** — изображения. Файлы отсюда доступны по адресу вроде `/images/clouds/имя-файла.png`.
+- **components/** — папка для отдельных элементов. Когда App.jsx станет слишком большим, будем переносить туда шапку, карточки и другие части.
+- **assets/** — ресурсы, которые понадобятся непосредственно внутри JavaScript/React-кода.
+- **docs/** — инструкции и заметки, не влияющие на работу сайта.
 
-## Before launch
+## Куда добавлять изображения проектов
 
-- Replace `hello@yagami.studio` with your real email.
-- Update the location copy if needed.
-- Add Telegram/social links when you decide which accounts to publish.
-- Add real project case-study content and images. The current case cards open intentionally generic modal placeholders.
+Клади картинки в `public/images/projects/`. Лучше использовать понятные имена латиницей, например:
 
-Cloud PNGs are 1141×1379 and share a common canvas. Parallax is subtle and responds to pointer movement; respect `prefers-reduced-motion`.
+- `website-preview.webp`
+- `brand-identity.webp`
+- `mobile-app.webp`
+
+Сами карточки пока содержат демонстрационные материалы. Подключим реальные изображения, когда будут готовы кейсы.
+
+## Перед полноценным запуском
+
+- Заменить демонстрационный адрес `hello@yagami.studio` на рабочую почту.
+- Указать актуальную локацию и ссылки на соцсети.
+- Добавить реальные проекты, описания и изображения.
+
+## Публикация
+
+Проект использует Vite. Для Cloudflare Pages обычно нужны настройки:
+
+- Framework preset: **Vite**
+- Build command: **npm run build**
+- Build output directory: **dist**
+- Root directory: **/**
+
+Не загружай в GitHub папку `node_modules` и секретные ключи/API-токены.
