@@ -743,3 +743,29 @@ section[id] { scroll-margin-top: 0; }
     linear-gradient(180deg, transparent 62%, rgba(91,125,116,.22) 82%, #5b7d74 100%),
     radial-gradient(ellipse at 50% 100%, rgba(235,246,238,.08), transparent 44%);
 }
+
+
+/* THE METHOD — interactive 3D flip cards */
+.steps .step { position:relative; display:block; padding:0; perspective:1200px; transform-style:preserve-3d; background:transparent; border:0; overflow:visible; cursor:pointer; }
+.step-flip-inner { position:absolute; inset:0; display:block; transform-style:preserve-3d; transition:transform .75s cubic-bezier(.2,.72,.18,1); }
+.step.is-flipped .step-flip-inner { transform:rotateY(180deg); }
+.step-face { position:absolute; inset:0; display:flex; flex-direction:column; align-items:stretch; min-width:0; padding:24px; overflow:hidden; border:1px solid rgba(224,240,228,.11); border-radius:inherit; background:rgba(52,83,72,.46); color:inherit; text-align:left; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+.step-face-front { transform:rotateY(0deg); }
+.step-face-back { transform:rotateY(180deg); gap:14px; background:linear-gradient(145deg,rgba(47,76,65,.98),rgba(20,43,35,.98)); }
+.step-face-front > strong { display:block; margin-bottom:10px; line-height:1.2; }
+.step-face-front .step-description { display:block; margin:0; max-width:34ch; padding-bottom:12px; color:inherit; font-size:inherit; line-height:inherit; opacity:.78; }
+.step-face-front .step-toggle { position:absolute; right:22px; bottom:22px; font-size:19px; font-weight:400; opacity:.65; }
+.step-back-top { display:flex; justify-content:space-between; align-items:center; color:rgba(231,229,222,.62); font-size:9px; letter-spacing:.14em; }
+.step-back-top b { font-size:20px; font-weight:400; }
+.step-face-back > img { display:block; width:100%; min-height:0; flex:1; object-fit:cover; border-radius:9px; background:rgba(8,25,19,.3); }
+.step-gif-fallback { flex:1; min-height:150px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; border:1px dashed rgba(231,229,222,.25); border-radius:9px; background:radial-gradient(ellipse at center,rgba(126,165,143,.2),transparent 65%); text-align:center; }
+.step-gif-fallback[hidden] { display:none; }
+.step-gif-fallback b { font:700 56px Manrope,sans-serif; color:rgba(231,229,222,.22); }
+.step-gif-fallback strong { font:600 12px Manrope,sans-serif; letter-spacing:.08em; }
+.step-gif-fallback small { color:rgba(231,229,222,.52); font-size:8px; letter-spacing:.1em; }
+.step-back-caption { color:rgba(231,229,222,.76); font-size:12px; }
+.step.is-flipped { box-shadow:none; }
+.step.is-flipped .step-face { border-color:rgba(224,240,228,.25); }
+.step:focus-visible { outline:2px solid rgba(226,241,228,.8); outline-offset:5px; }
+@media (max-width:600px) { .step-face { padding:20px; } .step-face-front .step-description { padding-bottom:12px; } .step-face-front .step-toggle { right:20px; bottom:18px; } .step-face-back { gap:10px; } }
+@media (prefers-reduced-motion:reduce) { .step-flip-inner { transition:none; } }
