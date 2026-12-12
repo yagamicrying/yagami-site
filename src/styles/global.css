@@ -767,3 +767,15 @@ section[id] { scroll-margin-top: 0; }
 
 /* The old decorative top strip is unnecessary now that the section edges fade through the background itself. */
 .projects::before { content: none; }
+
+
+/* Method detail popup — same modal language as Selected Work. */
+.method-modal { width:min(680px,100%); }
+.method-gif-frame { position:relative; height:250px; margin-top:26px; overflow:hidden; display:grid; place-items:center; border-radius:15px; background:linear-gradient(135deg,#314e46,#101e19); }
+.method-gif-frame > img { display:block; width:100%; height:100%; object-fit:contain; }
+.method-gif-fallback { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border:1px dashed rgba(231,229,222,.2); background:radial-gradient(ellipse at center,rgba(126,165,143,.2),transparent 65%); text-align:center; }
+.method-gif-fallback[hidden] { display:none; }
+.method-gif-fallback b { font:800 100px Manrope,sans-serif; color:rgba(231,229,222,.2); }
+.method-gif-fallback strong { font:600 11px Manrope,sans-serif; letter-spacing:.12em; }
+.method-gif-fallback small { color:#b8cfbf; font-size:8px; letter-spacing:.12em; }
+@media(max-width:600px) { .method-gif-frame { height:190px; } }
