@@ -767,5 +767,5 @@ section[id] { scroll-margin-top: 0; }
 .step.is-flipped { box-shadow:none; }
 .step.is-flipped .step-face { border-color:rgba(224,240,228,.25); }
 .step:focus-visible { outline:2px solid rgba(226,241,228,.8); outline-offset:5px; }
-@media (max-width:600px) { .step-face { padding:20px; } .step-face-front .step-description { padding-bottom:12px; } .step-face-front .step-toggle { right:20px; bottom:18px; } .step-face-back { gap:10px; } }
+@media (max-width:600px) { .steps .step { min-height:350px; } .step-face { padding:20px; } .step-face-front .step-description { padding-bottom:12px; } .step-face-front .step-toggle { right:20px; bottom:18px; } .step-face-back { gap:10px; } }
 @media (prefers-reduced-motion:reduce) { .step-flip-inner { transition:none; } }
